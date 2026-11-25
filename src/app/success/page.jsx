@@ -1,6 +1,8 @@
+import { checkOutVerify } from '@/lib/action/equipment'
+import { stripe } from '@/lib/stripe'
 import { redirect } from 'next/navigation'
 
-import { stripe } from '../../lib/stripe'
+
 
 export default async function Success({ searchParams }) {
   const { session_id } = await searchParams
@@ -24,11 +26,13 @@ export default async function Success({ searchParams }) {
   }
 
   if (status === 'complete' && payment_status === 'paid') {
-    console.log( status,
+    console.log("payment", {status,
         customer_email,
         metadata,
       payment_intent,
-      payment_status)
+      payment_status})
+      const result=await checkOutVerify(session_id)
+      console.log({result})
     return (
       <section id="success">
         <p>

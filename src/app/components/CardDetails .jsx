@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import { createApplication, getApplicationCount } from "@/lib/action/equipment";
+import { createApplication, getApplicationCount, getUserPremiumById } from "@/lib/action/equipment";
 
 const CardDetails = ({ equipment }) => {
      const {data:session,isPending} = useSession()
@@ -59,10 +59,12 @@ const handleBook = async() =>{
 }
 
 else if(session?.user?.role==='customer'){
+    const premiumResult= await getUserPremiumById(session?.user?.id)
+    console.log(premiumResult)
             const countResult = await getApplicationCount(`applicantId=${session?.user.id}`)
 
 
-            if(countResult.count>=3){
+            if(!premiumResult.premium && countResult.count>=3){
  router.push('/dashboard/customer/payment')
     return
 }

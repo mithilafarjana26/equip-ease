@@ -67,3 +67,24 @@ export const  getApplicationCount = async(query = '') =>{
     const res = await fetch(`${BASE_URL}/application/count?${query}`)
     return res.json()
 }
+
+//payment 
+
+export const checkOutVerify=async(sessionId)=>{
+    const res=await fetch(`${BASE_URL}/payments/checkout-verify`,{
+         method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({sessionId}),
+    })
+    return res.json()
+}
+
+
+//payment user verification
+
+export const getUserPremiumById=async(userId)=>{
+    const res= await fetch(`${BASE_URL}/user/${userId}/premium`)
+    return res.json()
+}
