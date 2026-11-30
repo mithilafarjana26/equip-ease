@@ -10,8 +10,16 @@ import {
     Package
 } from 'lucide-react';
 import DeleteCategoryDialog from '@/app/components/DeleteCategoryDialog';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
 const ManageEquipmentTable = async() => {
-      const equipment = await getCategories()
+    const userSession = await auth.api.getSession({
+          headers: await headers()
+      })
+      if(!userSession) {
+          return <div>Not authenticated</div>
+      }
+      const equipment = await getCategories(`managerId=${userSession?.user.id}`)
         console.log(equipment,'result')
     return (
         <div className="p-4 md:p-8 bg-gray-50 min-h-screen">

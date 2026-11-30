@@ -1,16 +1,25 @@
 
-import { getOneCategory } from '@/lib/action/equipment';
+import { getApplication } from '@/lib/action/equipment';
 import React from 'react';
+import ApplicationsReviewTable from './_components/ApplicationsReviewTable';
 
-const CategoryDetails = async({params}) => {
+const CategoryApplicant = async({params}) => {
     const {id} = await params
-    const equipments=await getOneCategory(`${id}`)
+    const equipments=await getApplication(`categoryId=${id}`)
     console.log(equipments)
     return (
         <div>
-            <h1>main category details</h1>
-        </div>
+        {equipments.length > 0 ? (
+                <section className="surface-card overflow-hidden">
+                    <ApplicationsReviewTable equipments={equipments} />
+                </section>
+            ) : (
+                <section className="surface-card p-10 text-center text-sm text-white/50">
+                    No applications yet for this job.
+                </section>
+            )}
+       </div>
     );
 };
 
-export default CategoryDetails;
+export default CategoryApplicant;

@@ -88,3 +88,12 @@ export const getUserPremiumById=async(userId)=>{
     const res= await fetch(`${BASE_URL}/user/${userId}/premium`)
     return res.json()
 }
+
+
+
+//equipment rental
+
+const getMyEquipmentRentals = async (managerId) => {
+  const res = await fetch(`${BASE_URL}/my-equipment-rentals/${managerId}`);
+ return res.json();
+};

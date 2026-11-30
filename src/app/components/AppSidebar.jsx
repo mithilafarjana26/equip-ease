@@ -72,7 +72,7 @@ const menuItemsByRole = {
         },
         {
             name: "My Equipment Rental",
-            url: "/dashboard/manager/rentals",
+            url: "/dashboard/manager/equipments/equip-rental",
             icon: CalendarCheck,
         },
         {
