@@ -53,6 +53,43 @@ export const  getApplication = async(query = '') =>{
     const res = await fetch(`${BASE_URL}/application?${query}`)
     return res.json()
 }
+//get  users
+
+export const  getUsers = async() =>{
+    const res = await fetch(`${BASE_URL}/user`)
+    return res.json()
+}
+
+//update user table
+
+export const updateUserRole = async (id, role) => {
+    try {
+        const res = await fetch(
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/${id}/role`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ role })
+            }
+        );
+
+        const data = await res.json();
+
+        return data;
+
+    } catch (error) {
+        console.log(error);
+
+        return {
+            success: false,
+            message: 'Failed to update role'
+        };
+    }
+};
+
+
 
 //delete application api
 export const deleteApplicant = async(id)=>{
@@ -93,7 +130,20 @@ export const getUserPremiumById=async(userId)=>{
 
 //equipment rental
 
-const getMyEquipmentRentals = async (managerId) => {
+export const getMyEquipmentRentals = async (managerId) => {
   const res = await fetch(`${BASE_URL}/my-equipment-rentals/${managerId}`);
  return res.json();
+};
+
+
+export const getAllRentals = async () => {
+ const res = await fetch(`${BASE_URL}/admin/all-rentals`, {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch rentals");
+  }
+
+  return res.json();
 };
