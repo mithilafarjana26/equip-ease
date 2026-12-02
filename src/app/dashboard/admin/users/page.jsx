@@ -1,9 +1,11 @@
-import { getUsers } from '@/lib/action/equipment';
+
 import React from 'react';
 import UsersTable from './users-table/page';
+import { getUsers, requiredRole } from '@/lib/action/user';
 
 
 const AllUsers = async () => {
+    await requiredRole("admin");
     const result = await getUsers();
 
     const users = Array.isArray(result) ? result : result?.data || [];

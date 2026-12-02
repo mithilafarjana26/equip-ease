@@ -3,7 +3,7 @@
 import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { updateUserRole } from '@/lib/action/equipment';
+import { updateUserRole } from '@/lib/action/user-client';
 
 const UsersTable = ({ users }) => {
     const router = useRouter();
