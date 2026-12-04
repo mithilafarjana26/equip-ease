@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authClient } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 
 const SignUp = () => {
@@ -72,6 +72,12 @@ const SignUp = () => {
 
     };
 
+    const handleGoogle = async()=>{
+        const resData=await signIn.social({
+              provider: "google",
+        })
+        console.log('after google',resData)
+    }
     return (
         <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 md:p-8">
 
@@ -338,9 +344,15 @@ const SignUp = () => {
                                 )}
                             </Button>
 
-                            {/* Google Button - UI Only */}
+                           
+
+                        </form>
+
+
+                         {/* Google Button - UI Only */}
                             <Button
-                                type="button"
+                            onClick={handleGoogle}
+                              
                                 variant="outline"
                                 disabled={isLoading}
                                 className="w-full h-11 border-slate-200 text-slate-700 hover:bg-indigo-50"
@@ -354,8 +366,6 @@ const SignUp = () => {
 
                                 Continue with Google
                             </Button>
-
-                        </form>
 
                         {/* Sign In */}
                         <p className="text-center text-sm text-slate-500 mt-6">
