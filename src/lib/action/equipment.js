@@ -1,16 +1,13 @@
+'use server'
+import { authFetch, protectedMutation } from "./user";
 
 const BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000';
 
 // Create categories
 export const createCategories = async (data) => {
-    const res = await fetch(`${BASE_URL}/categories`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
+    const api = `${BASE_URL}/categories`
+const res = await protectedMutation(api,"POST",data)
 
     return res.json();
 };
@@ -38,20 +35,20 @@ export const deleteCategory = async (id) => {
 
 // Create application
 export const createApplication = async (data) => {
-    const res = await fetch(`${BASE_URL}/application`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
+    const api= `${BASE_URL}/application`;
+    const res = await protectedMutation(api,"POST",data)
+    
+  
 
     return res.json();
 };
 
 // Get applications
 export const getApplication = async (query = '') => {
-    const res = await fetch(`${BASE_URL}/application?${query}`);
+   
+   const api= `${BASE_URL}/application?${query}`
+   
+    const res = await authFetch(api);
     return res.json();
 };
 

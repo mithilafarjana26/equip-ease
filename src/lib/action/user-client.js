@@ -1,3 +1,5 @@
+'use server'
+import { protectedMutation } from "./user";
 
 const BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
@@ -5,13 +7,8 @@ const BASE_URL =
 // Update user role
 export const updateUserRole = async (id, role) => {
     try {
-        const res = await fetch(`${BASE_URL}/users/${id}/role`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ role }),
-        });
+        const api = `${BASE_URL}/users/${id}/role`
+        const res = await protectedMutation(api,"PATCH",{role});
 
         return await res.json();
 

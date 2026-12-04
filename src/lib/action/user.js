@@ -1,6 +1,7 @@
 
-import "server-only";
+'use server'
 
+import { json } from "better-auth";
 import { auth } from "../auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -16,6 +17,51 @@ export const getUsers = async () => {
 
     return res.json();
 };
+
+// Get Token
+export const getToken = async () => {
+    const session = await auth.api.getSession({
+        headers: await headers(),
+    });
+
+    if (!session?.user) {
+        redirect("/login");
+    }
+
+    return session.session.token;
+};
+
+// Auth Fetch
+export const authFetch = async (api) => {
+    const token = await getToken();
+
+    const res = await fetch(api, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+    });
+  if(res.status===401 || res.status===403){
+       redirect("/unauthorized");
+    }
+    return res;
+};
+
+export const protectedMutation= async(api,method,data) =>{
+    const token=await getToken()
+    const res=await fetch(api,{
+        method:method,
+        headers:{
+            authorization:`Bearer ${token}`,
+            "content-type":"application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    if(res.status===401 || res.status===403){
+       redirect("/unauthorized");
+    }
+    return res
+}
 
 // Required Role
 export const requiredRole = async (role) => {
